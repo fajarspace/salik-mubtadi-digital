@@ -1,0 +1,1 @@
+Buatkan landing page, react tsx tailwind.. tentang website yg menawarkan solusi digital, nama nya salik mubtadi digital..dan hanya baru buat sekolah saja, gambar modul nya sudh di sertakan..buat anti AI slop, pakai skills antrophic frontend

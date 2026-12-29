@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Rethink Sans Variable', 'Rethink Sans', system-ui, sans-serif;
+  /* Tegak bersambung, huruf yang diajarkan di SD Indonesia. Hanya untuk judul besar. */
+  --font-tulis: 'Playwrite ID Variable', 'Playwrite ID', cursive;
+
+  /* Cat tembok sekolah */
+  --color-langit: #b5e3dc;
+  --color-gunung: #9ad5cc;
+  --color-telur: #4fa79c;
+  --color-genteng: #c4593a;
+  --color-lampu: #ffd45e;
+  --color-sampul: #cf9f64;
+
+  /* Kertas kuitansi, dan paket yang sudah dipilih */
+  --color-kuitansi: #fff0b8;
+
+  /* Warna seragam */
+  --color-merah: #b9202e;
+  --color-tinta: #1b2a5c;
+  --color-abu: #5f6772;
+  --color-coklat: #774f2d;
+}
+
+:root {
+  /* Jarak tepi yang sama untuk semua bagian, isi maksimal 1240px */
+  --tepi: max(20px, 4vw, calc((100vw - 1240px) / 2));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-relaxed text-tinta antialiased;
+    overflow-x: clip;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+  .di-gelap :focus-visible {
+    outline-color: var(--color-lampu);
+  }
+}
+
+@utility px-tepi {
+  padding-inline: var(--tepi);
+}
+
+/* Lampu ruangan menyala satu per satu saat halaman dibuka */
+@keyframes nyala {
+  from {
+    fill: #2c3f74;
+  }
+}
+.dinding-dalam {
+  animation: nyala 500ms ease-out backwards;
+  transition: fill 200ms;
+}
+
+/* Modul yang dituju dari papan ruangan */
+.modul:target {
+  background: var(--color-lampu);
+  box-shadow: 0 0 0 10px var(--color-lampu);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dinding-dalam {
+    animation: none;
+    transition: none;
+  }
+}
